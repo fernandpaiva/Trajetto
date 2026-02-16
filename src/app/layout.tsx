@@ -16,6 +16,7 @@ export default function RootLayout({
         <html lang="pt-BR">
             <head>
                 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+                <meta name="google-adsense-account" content="ca-pub-9187795376979792" />
                 <Script
                     async
                     src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9187795376979792"
