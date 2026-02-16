@@ -93,19 +93,17 @@ export default function Map({ geometry, tolls, originCoords, destCoords }: MapPr
 
             // Markers de pedágios
             tolls.forEach((toll) => {
-                const tollIcon = L.divIcon({
+                const tollDot = L.divIcon({
                     className: "custom-toll-icon",
                     html: `<div style="background-color: #ef4444; width: 12px; height: 12px; border-radius: 50%; border: 2px solid white; box-shadow: 0 0 4px rgba(0,0,0,0.5);"></div>`,
                 });
 
-                L.marker([toll.latitude, toll.longitude], { icon: tollIcon })
+                L.marker([toll.latitude, toll.longitude], { icon: tollDot })
                     .bindPopup(
-                        `<div style="font-family: Inter, sans-serif; color: #0f172a; padding: 4px;">
-              <strong style="font-size:14px; display:block; margin-bottom:4px;">${toll.nome}</strong>
-              <div style="font-size:16px; font-weight:800; color:#16a34a; margin-bottom:4px;">R$ ${toll.valor_carro.toFixed(2)}</div>
-              <div style="font-size:12px; color:#64748b;">${toll.road}</div>
-              ${toll.state ? `<span style="font-size:10px; background:#e0e7ff; color:#4f46e5; padding:2px 6px; border-radius:4px; font-weight:700;">${toll.state}</span>` : ""}
-              ${toll.concessionaire ? `<br/><span style="color:#94a3b8;font-size:11px;">${toll.concessionaire}</span>` : ""}
+                        `<div style="font-family: Inter, sans-serif; padding: 4px;">
+              <strong style="font-size:14px; display:block; margin-bottom:6px; color:#f1f5f9;">${toll.nome}</strong>
+              <div style="font-size:18px; font-weight:800; color:#22c55e; margin-bottom:4px;">R$ ${toll.valor_carro.toFixed(2)}</div>
+              ${toll.concessionaire ? `<div style="color:#94a3b8; font-size:11px;">${toll.concessionaire}</div>` : ""}
             </div>`
                     )
                     .addTo(routeLayerRef.current!);

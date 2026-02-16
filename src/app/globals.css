@@ -181,8 +181,7 @@ body {
 /* ===== SEARCH INPUT ===== */
 .search-input-wrapper {
     position: relative;
-    z-index: 1;
-    /* Ficar acima da linha */
+    /* z-index controlado via inline style no componente */
 }
 
 .search-label {
@@ -509,8 +508,6 @@ body {
     font-weight: 700;
     color: var(--text-primary);
     margin-bottom: 8px;
-    position: sticky;
-    top: 0;
 }
 
 .toll-card {
@@ -522,7 +519,6 @@ body {
     transition: all 0.2s ease;
     animation: slideIn 0.3s ease both;
     position: relative;
-    overflow: hidden;
 }
 
 @keyframes slideIn {

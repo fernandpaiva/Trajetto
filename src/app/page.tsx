@@ -15,9 +15,12 @@ const Map = dynamic(() => import("@/components/Map"), {
 export default function Home() {
     const [origin, setOrigin] = useState<GeocodeResult | null>(null);
     const [destination, setDestination] = useState<GeocodeResult | null>(null);
-    const [routeData, setRouteData] = useState<RouteResponse | null>(null);
+    const [allRoutes, setAllRoutes] = useState<RouteResponse[]>([]);
+    const [selectedRoute, setSelectedRoute] = useState(0);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+
+    const routeData = allRoutes.length > 0 ? allRoutes[selectedRoute] : null;
 
     const handleCalculate = async () => {
         if (!origin || !destination) {
@@ -35,7 +38,8 @@ export default function Home() {
                 destination.latitude,
                 destination.longitude
             );
-            setRouteData(data);
+            setAllRoutes(data);
+            setSelectedRoute(0);
         } catch (err) {
             setError("Erro ao calcular rota. Tente novamente.");
             console.error(err);
@@ -65,39 +69,20 @@ export default function Home() {
                             <MapPin size={20} className="text-[#6366f1]" /> Planeje sua rota
                         </h2>
 
-                        <div className="flex gap-4 relative">
-                            {/* Timeline Column */}
-                            <div className="flex flex-col items-center w-6 shrink-0 relative py-3">
-                                {/* Origin Dot - Aligned with first input center */}
-                                <div className="w-3 h-3 mt-3 rounded-full border-[3px] border-green-500 bg-[#0f0f1a] shadow-[0_0_10px_rgba(34,197,94,0.4)] z-10 shrink-0"></div>
+                        <div className="flex flex-col gap-4">
+                            <SearchInput
+                                label="Origem"
+                                icon={<MapPin size={14} className="text-green-400" />}
+                                onSelect={setOrigin}
+                                placeholder="Ex: Rua Augusta, São Paulo"
+                            />
 
-                                {/* Connecting Line */}
-                                <div className="flex-1 w-[2px] bg-gradient-to-b from-green-500/30 to-red-500/30 my-1"></div>
-
-                                {/* Destination Pin - Aligned with second input center */}
-                                <MapPin size={16} className="text-red-500 z-10 filter drop-shadow-[0_0_8px_rgba(239,68,68,0.4)] mb-3 shrink-0" />
-                            </div>
-
-                            {/* Inputs Column */}
-                            <div className="flex flex-col gap-4 flex-1">
-                                {/* Origin Input Wrapper - Higher Z-Index ensures dropdown goes OVER destination */}
-                                <div className="relative z-30">
-                                    <SearchInput
-                                        onSelect={setOrigin}
-                                        placeholder="De onde você sai?"
-                                        className="bg-[#0f0f1a]"
-                                    />
-                                </div>
-
-                                {/* Destination Input Wrapper - Lower Z-Index */}
-                                <div className="relative z-20">
-                                    <SearchInput
-                                        onSelect={setDestination}
-                                        placeholder="Para onde vai?"
-                                        className="bg-[#0f0f1a]"
-                                    />
-                                </div>
-                            </div>
+                            <SearchInput
+                                label="Destino"
+                                icon={<MapPin size={14} className="text-red-400" />}
+                                onSelect={setDestination}
+                                placeholder="Ex: Ubatuba, SP"
+                            />
                         </div>
 
                         <button
@@ -121,15 +106,52 @@ export default function Home() {
                         {error && <div className="error-msg">{error}</div>}
                     </div>
 
-                    {/* Resultados abaixo do painel de busca */}
-                    {routeData && (
-                        <TollResults
-                            tolls={routeData.tolls}
-                            totalCost={routeData.totalTollCost}
-                            distanceKm={routeData.distanceKm}
-                            durationMinutes={routeData.durationMinutes}
-                            summary={routeData.summary}
-                        />
+                    {/* Seletor de rotas + Resultados */}
+                    {allRoutes.length > 0 && (
+                        <>
+                            {/* Route selector tabs */}
+                            {allRoutes.length > 1 && (
+                                <div style={{ padding: '12px 16px 0', display: 'flex', gap: '8px' }}>
+                                    {allRoutes.map((route, i) => (
+                                        <button
+                                            key={i}
+                                            onClick={() => setSelectedRoute(i)}
+                                            style={{
+                                                flex: 1,
+                                                padding: '10px 8px',
+                                                borderRadius: '10px',
+                                                border: selectedRoute === i ? '2px solid #6366f1' : '1px solid rgba(255,255,255,0.1)',
+                                                background: selectedRoute === i ? 'rgba(99,102,241,0.15)' : 'rgba(255,255,255,0.03)',
+                                                color: selectedRoute === i ? '#a5b4fc' : '#94a3b8',
+                                                cursor: 'pointer',
+                                                transition: 'all 0.2s',
+                                                textAlign: 'center' as const,
+                                                fontSize: '12px',
+                                                fontWeight: 600,
+                                            }}
+                                        >
+                                            <div style={{ fontSize: '11px', opacity: 0.7, marginBottom: '2px' }}>Rota {i + 1}</div>
+                                            <div style={{ fontSize: '13px', fontWeight: 800, color: '#22c55e' }}>
+                                                R$ {route.totalTollCost.toFixed(2)}
+                                            </div>
+                                            <div style={{ fontSize: '10px', marginTop: '2px' }}>
+                                                {route.distanceKm}km
+                                            </div>
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+
+                            {routeData && (
+                                <TollResults
+                                    tolls={routeData.tolls}
+                                    totalCost={routeData.totalTollCost}
+                                    distanceKm={routeData.distanceKm}
+                                    durationMinutes={routeData.durationMinutes}
+                                    summary={routeData.summary}
+                                />
+                            )}
+                        </>
                     )}
                 </aside>
 

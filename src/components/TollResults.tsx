@@ -1,7 +1,7 @@
 "use client";
 
 import { TollInfo } from "@/lib/api";
-import { Ruler, Clock, CircleDollarSign, Ticket, Milestone, CheckCircle } from "lucide-react";
+import { Ruler, Clock, CircleDollarSign, Ticket, CheckCircle } from "lucide-react";
 
 interface TollResultsProps {
     tolls: TollInfo[];
@@ -58,27 +58,14 @@ export default function TollResults({
                         <Ticket size={18} /> Pedágios na rota
                     </h3>
                     {tolls.map((toll, i) => (
-                        <div key={i} className="toll-card p-3 mb-2" style={{ animationDelay: `${i * 0.08}s` }}>
-                            <div className="toll-card-header flex justify-between items-start mb-1">
-                                <span className="toll-name text-sm font-medium leading-tight">{toll.nome}</span>
-                                <span className="toll-cost text-base font-bold text-green-500 whitespace-nowrap ml-2">R$ {toll.valor_carro.toFixed(2)}</span>
+                        <div key={i} className="toll-card" style={{ animationDelay: `${i * 0.06}s`, padding: '12px 14px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <span className="toll-name" style={{ fontSize: '13px', fontWeight: 600 }}>{toll.nome}</span>
+                                <span className="toll-cost" style={{ fontSize: '14px', fontWeight: 800 }}>R$ {toll.valor_carro.toFixed(2)}</span>
                             </div>
-                            <div className="toll-card-details">
-                                <div className="toll-road">
-                                    <Milestone size={14} />
-                                    {toll.road}
-                                </div>
-                                {toll.state && <span className="toll-state">{toll.state}</span>}
-                            </div>
-                            <div className="toll-card-details text-xs text-slate-500 flex items-center justify-between">
-                                <div className="toll-road flex items-center gap-1">
-                                    <Milestone size={12} />
-                                    {toll.road || "Rodovia"}
-                                </div>
-                                {toll.concessionaire && (
-                                    <div className="toll-concessionaire truncate max-w-[120px] text-right">{toll.concessionaire}</div>
-                                )}
-                            </div>
+                            {toll.concessionaire && (
+                                <div style={{ fontSize: '11px', color: '#64748b', marginTop: '4px' }}>{toll.concessionaire}</div>
+                            )}
                         </div>
                     ))}
                 </div>

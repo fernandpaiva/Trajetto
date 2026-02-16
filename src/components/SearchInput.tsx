@@ -72,7 +72,8 @@ export default function SearchInput({
 
     return (
         <div
-            className={`search-input-wrapper relative ${isOpen ? "z-50" : "z-1"}`}
+            className="search-input-wrapper relative"
+            style={{ zIndex: isOpen ? 999 : 1 }}
             ref={wrapperRef}
         >
             {label && (
@@ -84,7 +85,7 @@ export default function SearchInput({
             <div className={`search-input-container relative ${className}`}>
                 <input
                     type="text"
-                    className="search-input w-full p-3 pl-10 bg-[#0f0f1a] border border-[rgba(255,255,255,0.08)] rounded-xl text-white text-sm font-medium transition-all focus:border-[#6366f1] focus:shadow-[0_0_0_3px_rgba(99,102,241,0.25)] focus:bg-[#161625] outline-none placeholder:text-slate-500/60"
+                    className="search-input w-full p-3 bg-[#0f0f1a] border border-[rgba(255,255,255,0.08)] rounded-xl text-white text-sm font-medium transition-all focus:border-[#6366f1] focus:shadow-[0_0_0_3px_rgba(99,102,241,0.25)] focus:bg-[#161625] outline-none placeholder:text-slate-500/60"
                     value={query}
                     onChange={(e) => handleChange(e.target.value)}
                     placeholder={placeholder}
@@ -92,9 +93,6 @@ export default function SearchInput({
                         if (results.length > 0 && !selected) setIsOpen(true);
                     }}
                 />
-                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">
-                    <MapPin size={16} />
-                </div>
                 {isLoading && (
                     <span className="search-spinner absolute right-3 top-1/2 -translate-y-1/2 text-[#6366f1]">
                         <Loader2 size={16} className="animate-spin" />
@@ -103,7 +101,7 @@ export default function SearchInput({
             </div>
 
             {isOpen && (
-                <ul className="search-dropdown absolute top-[calc(100%+6px)] left-0 right-0 bg-[#1e1e2e] border border-[#6366f1]/50 rounded-xl mt-0 list-none z-50 shadow-[0_10px_40px_rgba(0,0,0,0.6)] max-h-[280px] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200">
+                <ul className="search-dropdown absolute top-[calc(100%+6px)] left-0 right-0 bg-[#1e1e2e] border border-[#6366f1]/50 rounded-xl mt-0 list-none z-[100] shadow-[0_10px_40px_rgba(0,0,0,0.6)] max-h-[280px] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200">
                     {results.map((r, i) => (
                         <li
                             key={i}

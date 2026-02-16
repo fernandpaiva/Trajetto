@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:5294/api/route";
+const API_BASE = "/api/route";
 
 export interface GeocodeResult {
   label: string;
@@ -39,7 +39,7 @@ export async function calculateRoute(
   originLng: number,
   destLat: number,
   destLng: number
-): Promise<RouteResponse> {
+): Promise<RouteResponse[]> {
   const res = await fetch(`${API_BASE}/calculate`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
