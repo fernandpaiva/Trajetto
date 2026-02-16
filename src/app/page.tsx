@@ -165,6 +165,37 @@ export default function Home() {
                     />
                 </section>
             </div>
+
+            {/* Footer flutuante */}
+            <footer
+                style={{
+                    position: "fixed",
+                    bottom: "8px",
+                    left: "50%",
+                    transform: "translateX(-50%)",
+                    fontSize: "11px",
+                    color: "rgba(0, 0, 0, 0.6)",
+                    zIndex: 1000,
+                    pointerEvents: "auto",
+                    textAlign: "center",
+                }}
+            >
+                Desenvolvido por{" "}
+                <a
+                    href="https://www.linkedin.com/in/fernando-paiva-12b8371b1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                        color: "rgba(0, 0, 0, 0.8)",
+                        textDecoration: "underline",
+                        transition: "color 0.2s",
+                    }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "#000")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(0, 0, 0, 0.8)")}
+                >
+                    Fernando Paiva
+                </a>
+            </footer>
         </main>
     );
 }
