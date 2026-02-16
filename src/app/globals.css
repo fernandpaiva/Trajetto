@@ -696,65 +696,299 @@ body {
     color: var(--accent) !important;
 }
 
+/* ===== TOGGLE BUTTON (hidden on desktop) ===== */
+.mobile-toggle-btn {
+    display: none;
+}
+
+/* ===== SIDEBAR CONTENT WRAPPER ===== */
+.sidebar-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+}
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 900px) {
     .sidebar {
-        width: 320px;
-        min-width: 320px;
+        width: 340px;
+        min-width: 340px;
     }
 }
 
 @media (max-width: 768px) {
+
+    html,
+    body {
+        overflow: hidden;
+        overscroll-behavior: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
     .app {
-        height: 100vh;
-        /* Garantir altura total */
+        height: 100dvh;
+        position: relative;
     }
 
-    .main-layout {
-        flex-direction: column;
-        height: calc(100vh - 60px);
-        /* Subtrair header */
-    }
-
-    .sidebar {
-        width: 100%;
-        min-width: 100%;
-        order: 2;
-        /* Mapa primeiro? Não, sidebar primeiro p/ busca */
-        max-height: 40%;
-        /* Ocupar menos espaço no mobile */
-        border-right: none;
-        border-top: 1px solid var(--border);
-        box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.2);
-    }
-
-    .route-summary {
-        grid-template-columns: 1fr;
-    }
-
-    .map-section {
-        order: 1;
-        flex: 1;
-        min-height: 60%;
+    /* Header compacto no mobile */
+    .header {
+        padding: 8px 16px;
     }
 
     .header-content {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .logo h1 {
+        font-size: 18px;
+    }
+
+    .logo-icon {
+        font-size: 22px;
     }
 
     .subtitle {
-        font-size: 12px;
+        font-size: 11px;
     }
 
+    /* Layout principal: mapa fullscreen + sidebar como bottom sheet */
+    .main-layout {
+        flex-direction: column;
+        height: calc(100dvh - 50px);
+        position: relative;
+    }
+
+    /* Mapa fullscreen */
+    .map-section {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1;
+    }
+
+    /* Sidebar como bottom sheet overlay */
+    .sidebar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        min-width: 100%;
+        max-height: 70dvh;
+        z-index: 30;
+        border-right: none;
+        border-top: 1px solid var(--border);
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.5);
+        background: var(--bg-secondary);
+        overflow: hidden;
+        transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Sidebar colapsada — mostra só o botão toggle */
+    .sidebar.mobile-collapsed {
+        max-height: 48px;
+        overflow: hidden;
+    }
+
+    .sidebar.mobile-collapsed .sidebar-content {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    /* Sidebar content com scroll no mobile */
+    .sidebar-content {
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        flex: 1;
+        min-height: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    /* Handle visual removido — agora temos o toggle btn */
+    .sidebar::before {
+        display: none;
+    }
+
+    /* Toggle button — visível no mobile */
+    .mobile-toggle-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        padding: 12px 16px;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: color 0.2s;
+    }
+
+    .mobile-toggle-btn:active {
+        color: var(--text-primary);
+        background: rgba(255, 255, 255, 0.03);
+    }
+
+    .sidebar.mobile-collapsed .mobile-toggle-btn {
+        border-bottom: none;
+    }
+
+    /* Search panel compacto */
     .search-panel {
-        padding: 16px;
-        gap: 12px;
+        padding: 8px 16px 16px;
+        gap: 10px;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg-secondary);
+    }
+
+    .panel-title {
+        font-size: 14px;
+        margin-bottom: 0;
     }
 
     .search-block::before {
         display: none;
-        /* Remover linha no mobile p/ simplificar */
+    }
+
+    /* Inputs */
+    .search-input {
+        padding: 12px 12px 12px 34px;
+        font-size: 14px;
+        border-radius: var(--radius-sm);
+    }
+
+    .search-label {
+        font-size: 10px;
+        margin-bottom: 4px;
+    }
+
+    .input-icon-indicator {
+        left: 10px;
+    }
+
+    /* Dropdown no mobile */
+    .search-dropdown {
+        max-height: 200px;
+        border-radius: var(--radius-sm);
+    }
+
+    .search-dropdown-item {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .dropdown-label {
+        font-size: 13px;
+    }
+
+    /* Botão calcular */
+    .calculate-btn {
+        padding: 14px;
+        font-size: 15px;
+        border-radius: var(--radius-sm);
+        margin-top: 4px;
+    }
+
+    /* Route summary horizontal */
+    .route-summary {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        padding: 14px 16px;
+    }
+
+    .summary-item {
+        padding: 10px 8px;
+        gap: 3px;
+    }
+
+    .summary-icon {
+        font-size: 16px;
+        margin-bottom: 0;
+    }
+
+    .summary-value {
+        font-size: 14px;
+    }
+
+    .summary-label {
+        font-size: 10px;
+    }
+
+    /* Toll list */
+    .toll-list {
+        padding: 14px 16px 80px;
+        gap: 8px;
+    }
+
+    .toll-list-title {
+        font-size: 15px;
+        margin-bottom: 6px;
+    }
+
+    .toll-card {
+        padding: 14px 16px !important;
+    }
+
+    .toll-name {
+        font-size: 14px !important;
+        max-width: 65%;
+    }
+
+    .toll-cost {
+        font-size: 15px !important;
+        padding: 4px 8px !important;
+    }
+
+    .toll-concessionaire {
+        font-size: 12px;
+    }
+
+    /* Error msg */
+    .error-msg {
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+
+    /* No tolls */
+    .no-tolls {
+        padding: 24px 16px;
+    }
+
+    .no-tolls-icon {
+        font-size: 36px;
+        margin-bottom: 10px;
+    }
+
+    .no-tolls p {
+        font-size: 14px;
+    }
+
+    /* Leaflet controls — acima do bottom sheet */
+    .leaflet-control-zoom {
+        margin-top: 8px !important;
+        margin-right: 8px !important;
+    }
+
+    .leaflet-control-attribution {
+        font-size: 8px !important;
+        max-width: 200px;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
     }
 }
