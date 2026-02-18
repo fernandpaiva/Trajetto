@@ -50,7 +50,23 @@ export async function POST(request: NextRequest) {
             };
         });
 
-        return NextResponse.json(routesWithTolls);
+        // 3. Filtrar rotas duplicadas (ex: rota 3 igual a rota 2)
+        const uniqueRoutes: typeof routesWithTolls = [];
+
+        for (const route of routesWithTolls) {
+            const isDuplicate = uniqueRoutes.some((existing) => {
+                const distDiff = Math.abs(existing.distanceKm - route.distanceKm);
+                const costDiff = Math.abs(existing.totalTollCost - route.totalTollCost);
+                // Se diferença de distância < 1km e mesmo custo de pedágio → considera igual
+                return distDiff < 1.0 && costDiff < 0.1;
+            });
+
+            if (!isDuplicate) {
+                uniqueRoutes.push(route);
+            }
+        }
+
+        return NextResponse.json(uniqueRoutes);
     } catch (error) {
         console.error("Erro ao calcular rota:", error);
         return NextResponse.json(
