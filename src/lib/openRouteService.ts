@@ -1,4 +1,4 @@
-const ORS_BASE_URL = "https://api.openrouteservice.org";
+const ORS_BASE_URL = "https://api.heigit.org";
 
 function getApiKey(): string {
     const key = process.env.ORS_API_KEY;
@@ -26,7 +26,7 @@ export interface RouteResult {
 
 export async function geocode(query: string): Promise<GeocodeResult[]> {
     const apiKey = getApiKey();
-    const url = `${ORS_BASE_URL}/geocode/autocomplete?api_key=${apiKey}&text=${encodeURIComponent(query)}&boundary.country=BR&focus.point.lat=-22.5&focus.point.lon=-47.4&size=8`;
+    const url = `${ORS_BASE_URL}/pelias/v1/autocomplete?api_key=${apiKey}&text=${encodeURIComponent(query)}&boundary.country=BR&focus.point.lat=-22.5&focus.point.lon=-47.4&size=8`;
 
     const response = await fetch(url);
     const json = await response.json();
@@ -82,7 +82,7 @@ async function fetchOrsDirections(
     withAlternatives: boolean
 ): Promise<RouteResult[] | null> {
     const apiKey = getApiKey();
-    const url = `${ORS_BASE_URL}/v2/directions/driving-car`;
+    const url = `${ORS_BASE_URL}/openrouteservice/v2/directions/driving-car`;
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const requestBody: Record<string, any> = {
