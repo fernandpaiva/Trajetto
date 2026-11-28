@@ -2,6 +2,8 @@
 
 Calculadora de rotas e pedágios para o Brasil. Você informa a origem e o destino, e o Trajetto mostra a rota no mapa, a distância, o tempo de viagem e **cada pedágio do caminho com o valor para carro**, junto com o custo total.
 
+**🔗 Acesse: [trajetto-nine.vercel.app](https://trajetto-nine.vercel.app)**
+
 ![Rota de São Paulo ao Rio de Janeiro com os pedágios no mapa](docs/screenshots/rota.jpg)
 
 ## Funcionalidades
